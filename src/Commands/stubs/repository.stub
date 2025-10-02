@@ -1,0 +1,91 @@
+<?php
+
+namespace {{ namespace }};
+
+use App\Models\{{ model }};
+use Illuminate\Support\Collection;
+
+class {{ class }}
+{
+    /**
+     * Get all {{ modelVariable }}s
+     */
+    public function getAll(): Collection
+    {
+        return {{ model }}::all();
+    }
+
+    /**
+     * Get {{ modelVariable }} by ID
+     */
+    public function findById(int $id): ?{{ model }}
+    {
+        return {{ model }}::find($id);
+    }
+
+    /**
+     * Get {{ modelVariable }} by ID or fail
+     */
+    public function findOrFail(int $id): {{ model }}
+    {
+        return {{ model }}::findOrFail($id);
+    }
+
+    /**
+     * Get paginated {{ modelVariable }}s
+     */
+    public function paginate(int $perPage = 15)
+    {
+        return {{ model }}::orderBy('created_at', 'desc')->paginate($perPage);
+    }
+
+    /**
+     * Create new {{ modelVariable }}
+     */
+    public function create(array $data): {{ model }}
+    {
+        return {{ model }}::create($data);
+    }
+
+    /**
+     * Update {{ modelVariable }}
+     */
+    public function update({{ model }} ${{ modelVariable }}, array $data): {{ model }}
+    {
+        ${{ modelVariable }}->update($data);
+        return ${{ modelVariable }}->fresh();
+    }
+
+    /**
+     * Delete {{ modelVariable }}
+     */
+    public function delete({{ model }} ${{ modelVariable }}): bool
+    {
+        return ${{ modelVariable }}->delete();
+    }
+
+    /**
+     * Search {{ modelVariable }}s
+     */
+    public function search(string $query): Collection
+    {
+        return {{ model }}::where('name', 'LIKE', "%{$query}%")
+            ->get();
+    }
+
+    /**
+     * Count {{ modelVariable }}s
+     */
+    public function count(): int
+    {
+        return {{ model }}::count();
+    }
+
+    /**
+     * Check if {{ modelVariable }} exists
+     */
+    public function exists(int $id): bool
+    {
+        return {{ model }}::where('id', $id)->exists();
+    }
+}

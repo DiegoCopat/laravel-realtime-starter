@@ -1,0 +1,76 @@
+<?php
+
+namespace {{ namespace }};
+
+use App\Models\{{ model }};
+use App\Repositories\{{ model }}Repository;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+
+class {{ class }}
+{
+    /**
+     * Create a new service instance.
+     */
+    public function __construct(
+        private {{ model }}Repository $repository
+    ) {}
+
+    /**
+     * Get all {{ modelVariable }}s
+     */
+    public function getAll(): Collection
+    {
+        return $this->repository->getAll();
+    }
+
+    /**
+     * Get {{ modelVariable }} by ID
+     */
+    public function findById(int $id): ?{{ model }}
+    {
+        return $this->repository->findById($id);
+    }
+
+    /**
+     * Create a new {{ modelVariable }}
+     */
+    public function create(array $data): {{ model }}
+    {
+        return DB::transaction(function () use ($data) {
+            // Business logic here
+            ${{ modelVariable }} = $this->repository->create($data);
+
+            // Trigger events, send notifications, etc.
+
+            return ${{ modelVariable }};
+        });
+    }
+
+    /**
+     * Update existing {{ modelVariable }}
+     */
+    public function update({{ model }} ${{ modelVariable }}, array $data): {{ model }}
+    {
+        return DB::transaction(function () use (${{ modelVariable }}, $data) {
+            // Business logic here
+            $updated = $this->repository->update(${{ modelVariable }}, $data);
+
+            // Trigger events, send notifications, etc.
+
+            return $updated;
+        });
+    }
+
+    /**
+     * Delete {{ modelVariable }}
+     */
+    public function delete({{ model }} ${{ modelVariable }}): bool
+    {
+        return DB::transaction(function () use (${{ modelVariable }}) {
+            // Business logic here
+
+            return $this->repository->delete(${{ modelVariable }});
+        });
+    }
+}
